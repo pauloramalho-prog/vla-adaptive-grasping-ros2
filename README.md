@@ -66,3 +66,11 @@ source install/setup.bash
 ## 6. Código de Terceiros e Contribuição Própria
 * **Base de Terceiros:** *Scene-Aware Robot BT Planner* e *Robotics Task Sequencer System (`tasqsym`)* — Microsoft Corporation (Licença MIT) e modelo *CLIP* (OpenAI / Hugging Face, Licença MIT).
 * **Contribuição Própria:** Nó de inferência VLA em CPU (`vla_cup_node.py`), executor robótico adaptativo (`robot_executor_node.py`), painel GUI (`vla_gui_panel.py`), refatoração da habilidade `Pick` com fallback geométrico e mundo Gazebo (`cup_table_world.sdf`).
+
+1. Terminal 1: gz sim -r config/cup_table_world.sdf
+2. Terminal 2: ros2 run ros_gz_bridge parameter_bridge /camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image /world/cup_table_world/create@ros_gz_interfaces/srv/SpawnEntity /world/cup_table_world/remove@ros_gz_interfaces/srv/DeleteEntity /world/cup_table_world/set_pose@ros_gz_interfaces/srv/SetEntityPose
+3. Terminal 3: source ~/vla_env/bin/activate && python3 src/scripts/run_full_benchmark.py
+
+## Licenses
+- OpenAI CLIP (openai/clip-vit-base-patch32): MIT License.
+- BehaviorTree.CPP / Scene-Aware BT Planner: MIT License.
