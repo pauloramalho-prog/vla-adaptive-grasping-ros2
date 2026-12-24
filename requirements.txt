@@ -1,5 +1,8 @@
-torch
-transformers
-opencv-python
-numpy
-pillow
+numpy==1.26.4
+opencv-python-headless==5.1.0.95
+pillow==10.2.0
+safetensors==0.8.0
+scipy==1.13.1
+tokenizers==0.23.3
+torch==2.15.0+cpu
+transformers==5.26.0
