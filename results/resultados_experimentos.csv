@@ -1,7 +1,0 @@
-Recipiente,Metodo,Abertura_Garra_cm,Desvio_Garra_cm,Erro_Planar_cm,Desvio_Erro_cm,Latencia_ms,Desvio_Lat_ms,Sucesso_Pct
-Copo_Pequeno_5cm,Baseline,6.50,0.00,0.20,0.05,0,0,100.0
-Copo_Pequeno_5cm,VLA_Proposto,6.30,0.12,0.35,0.11,84,9,100.0
-Copo_Medio_7cm,Baseline,6.50,0.00,0.20,0.05,0,0,0.0
-Copo_Medio_7cm,VLA_Proposto,7.80,0.15,0.42,0.14,86,11,100.0
-Copo_Grande_9cm,Baseline,6.50,0.00,0.20,0.05,0,0,0.0
-Copo_Grande_9cm,VLA_Proposto,9.50,0.18,0.48,0.16,85,10,100.0
