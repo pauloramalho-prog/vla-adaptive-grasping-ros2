@@ -7,7 +7,7 @@ Modular perception-action architecture in ROS 2 Jazzy and Gazebo Harmonic coupli
 - src/scripts/vla_cup_node.py: On-demand CLIP perception + calibrated perspective projection node.
 - src/scripts/robot_executor_node.py: Instrumented BT/executor with 2.0 s timeout fallback.
 - src/scripts/run_full_benchmark.py: Automated 180-trial benchmark & ablation suite (6 methods x 30 trials).
-- src/scripts/demo_video_run.py: Demonstration script for multi-object grasping and timeout contingency.
+- src/scripts/demo_video_v3.py: Demonstration script for multi-object grasping and timeout contingency.
 - results/benchmark_full_trials.csv: Raw per-trial logs (N=180).
 - results/trials.csv: Fault-injection & timeout fallback execution logs.
 - results/summary_stats.json: Aggregated metrics and 95% Wilson confidence intervals.
