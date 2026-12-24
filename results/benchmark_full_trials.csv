@@ -1,4 +1,4 @@
-trial_id,paired_seed,method,condition,object_id,shape,diameter_cm,target_x_m,target_y_m,pred_x_m,pred_y_m,err_x_cm,err_y_cm,err_planar_cm,gripper_width_cm,lateral_clearance_cm,semantic_hit,grasp_success,failure_reason,latency_ms,cpu_pct,clip_conf
+trial_id,paired_seed,method,condition,object_id,shape,diameter_cm,target_x_m,target_y_m,pred_x_m,pred_y_m,err_x_cm,err_y_cm,err_planar_cm,gripper_width_cm,lateral_clearance_cm,target_side_hit,grasp_success,failure_reason,latency_ms,cpu_pct,clip_conf
 1,1001,fixed_min,paired_distractor_noise,red_cylinder_8.1cm,cylinder,8.14,0.566,-0.147,0.5443,0.2019,2.17,34.89,34.96,6.5,-0.82,0,0,wrong_object_distractor,22.32,89.1,0.5
 2,1002,fixed_min,paired_distractor_noise,blue_box_8.3cm,box,8.32,0.479,-0.166,0.5407,0.1052,6.17,27.12,27.82,6.5,-0.91,0,0,wrong_object_distractor,12.01,82.0,0.5
 3,1003,fixed_min,paired_distractor_noise,green_box_5.1cm,box,5.06,0.515,0.112,0.5499,0.1889,3.49,7.69,8.45,6.5,0.72,1,0,lateral_pose_error_exceeded_tolerance,10.87,90.8,0.5
