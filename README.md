@@ -1,72 +1,19 @@
-# Manipulação Robótica Adaptativa com Política Vision-Language-Action (VLA) no ROS 2 Jazzy
+# CLIP-Guided Zero-Shot Perception for Adaptive Grasping in Behavior Trees (ROS 2)
 
-Projeto Final da disciplina **ESP004 — Sistemas Autônomos Robóticos** (PPGESP / IFBA — Vitória da Conquista, BA).
+Modular perception-action architecture in ROS 2 Jazzy and Gazebo Harmonic coupling zero-shot vision-language grounding (openai/clip-vit-base-patch32) with a reactive Behavior Tree and continuous parallel-jaw aperture control.
 
-**Autores:**
-* Paulo Mauricio Pereira Ramalho (`paulo.ramalho@ifba.edu.br`)
-* Prof. Dr. José Alberto Díaz Amado (`jose_diaz@ifba.edu.br`)
-* Prof. Dr. João Erivando Soares Marques (`erivando@ifba.edu.br`)
+## Repository Structure
+- config/cup_table_world.sdf: Gazebo Harmonic benchtop manipulation world.
+- src/scripts/vla_cup_node.py: On-demand CLIP perception + calibrated perspective projection node.
+- src/scripts/robot_executor_node.py: Instrumented BT/executor with 2.0 s timeout fallback.
+- src/scripts/run_full_benchmark.py: Automated 180-trial benchmark & ablation suite (6 methods x 30 trials).
+- src/scripts/demo_video_run.py: Demonstration script for multi-object grasping and timeout contingency.
+- results/benchmark_full_trials.csv: Raw per-trial logs (N=180).
+- results/trials.csv: Fault-injection & timeout fallback execution logs.
+- results/summary_stats.json: Aggregated metrics and 95% Wilson confidence intervals.
+- media/: Simulation demonstration video.
 
----
-
-## 1. Descrição do Projeto
-Extensão arquitetural do *Scene-Aware Robot Behavior Tree Planner* (`tasqsym`) no middleware **ROS 2 Jazzy**, integrando uma política leve *Vision-Language-Action* (VLA) baseada no encoder **CLIP** (executada em CPU) à habilidade de preensão (`Pick`). O sistema estima a pose 3D e ajusta proporcionalmente a abertura da garra para recipientes de dimensões variadas no **Gazebo Harmonic**, mantendo contingência (*fallback*) geométrica e preservando o tópico `/camera/image_raw` (15 Hz) para os nós `VisualCheck` do VLM.
-
----
-
-## 2. Vídeo de Demonstração
-* Arquivo disponível em `media/ESP004_Ramalho_Demo.mp4`.
-
----
-
-## 3. Requisitos e Dependências
-* **Sistema Operacional:** Ubuntu 24.04 LTS
-* **Middleware:** ROS 2 Jazzy Jalisco
-* **Simulador:** Gazebo Harmonic (`ros-jazzy-ros-gz`)
-* **Python 3.12+** com as bibliotecas listadas em `requirements.txt`.
-
----
-
-## 4. Instalação e Compilação
-
-```bash
-mkdir -p ~/robo_vla_ws/src
-cd ~/robo_vla_ws/src
-git clone https://github.com
-cd ~/robo_vla_ws/src/vla-adaptive-grasping-ros2
-pip install -r requirements.txt
-cd ~/robo_vla_ws
-colcon build --symlink-install
-source install/setup.bash
-```
-
----
-
-## 5. Como Executar a Demonstração
-
-1. **Terminal 1 — Simulador Gazebo Harmonic:**
-   ```bash
-   gz sim ~/vla-adaptive-grasping-ros2/config/cup_table_world.sdf
-   ```
-
-2. **Terminal 2 — Nó de inferência VLA (CLIP):**
-   ```bash
-   source ~/robo_vla_ws/install/setup.bash
-   python3 ~/vla-adaptive-grasping-ros2/src/scripts/vla_cup_node.py
-   ```
-
-3. **Terminal 3 — Interface Gráfica de Seleção:**
-   ```bash
-   source ~/robo_vla_ws/install/setup.bash
-   python3 ~/vla-adaptive-grasping-ros2/src/scripts/vla_gui_panel.py
-   ```
-
----
-
-## 6. Código de Terceiros e Contribuição Própria
-* **Base de Terceiros:** *Scene-Aware Robot BT Planner* e *Robotics Task Sequencer System (`tasqsym`)* — Microsoft Corporation (Licença MIT) e modelo *CLIP* (OpenAI / Hugging Face, Licença MIT).
-* **Contribuição Própria:** Nó de inferência VLA em CPU (`vla_cup_node.py`), executor robótico adaptativo (`robot_executor_node.py`), painel GUI (`vla_gui_panel.py`), refatoração da habilidade `Pick` com fallback geométrico e mundo Gazebo (`cup_table_world.sdf`).
-
+## Quick Start (Reproducing the N=180 Benchmark)
 1. Terminal 1: gz sim -r config/cup_table_world.sdf
 2. Terminal 2: ros2 run ros_gz_bridge parameter_bridge /camera/image_raw@sensor_msgs/msg/Image[gz.msgs.Image /world/cup_table_world/create@ros_gz_interfaces/srv/SpawnEntity /world/cup_table_world/remove@ros_gz_interfaces/srv/DeleteEntity /world/cup_table_world/set_pose@ros_gz_interfaces/srv/SetEntityPose
 3. Terminal 3: source ~/vla_env/bin/activate && python3 src/scripts/run_full_benchmark.py
