@@ -12,10 +12,10 @@ config/
 src/scripts/
   vla_cup_node.py              On-demand CLIP perception and perspective projection
   robot_executor_node.py       Behavior Tree executor with 2.0 s timeout fallback
-  run_full_benchmark.py        Automated 180-trial benchmark and ablation suite
+  run_full_benchmark.py        Automated 240-trial benchmark and ablation suite
   demo_video_v3.py             Multi-object grasping and timeout demonstration
 results/
-  benchmark_full_trials.csv    Raw per-trial benchmark logs (N = 180)
+  benchmark_full_trials.csv    Raw per-trial benchmark logs (N = 240)
   trials.csv                   Fault-injection and timeout-fallback logs
   summary_stats.json           Aggregated metrics and 95% Wilson confidence intervals
 Media/
@@ -44,7 +44,7 @@ pip install -r requirements.txt
 
 > **Note:** The CLIP checkpoint `openai/clip-vit-base-patch32` is downloaded automatically by Hugging Face Transformers on first execution. Internet access is required for the first run unless the model is already cached locally.
 
-## Quick Start: Reproducing the N = 180 Benchmark
+## Quick Start: Reproducing the N = 240 Benchmark
 
 Open three terminals from the repository root directory:
 
@@ -68,11 +68,13 @@ source .venv/bin/activate
 python3 src/scripts/run_full_benchmark.py
 ```
 
-The benchmark evaluates six methods with 30 trials each (`N = 180` total):
+The benchmark evaluates eight methods across 30 paired random scenes each (`N = 240` total):
 - `fixed_min`: fixed 6.5 cm aperture
 - `fixed_max`: fixed 9.5 cm aperture
 - `lookup_table`: discrete color-to-aperture table
+- `contour_shape`: 2D contour circularity baseline ($4\pi A / P^2$)
 - `color_ablation`: HSV color matching without CLIP
+- `clip_fixed_max`: CLIP-guided selection with fixed 9.5 cm aperture (ablation control)
 - `clip_bt`: proposed CLIP-guided method
 - `oracle`: exact target pose and diameter, used as a physical upper bound
 
@@ -96,8 +98,8 @@ pkill -f vla_cup_node.py
 ## Results Files
 
 ### `results/benchmark_full_trials.csv`
-One row per benchmark trial, with 180 rows in total. Main fields:
-- `trial_id`: global trial identifier (1 to 180)
+One row per benchmark trial, with 240 rows in total. Main fields:
+- `trial_id`: global trial identifier (1 to 240)
 - `method`: evaluated method (`fixed_min`, `fixed_max`, `lookup_table`, `color_ablation`, `clip_bt`, `oracle`)
 - `condition`: experimental perturbation condition (`random_distractor_noise`)
 - `object_id`, `shape`, `diameter_cm`: target identifier, geometry (`cylinder` or `box`), and characteristic width
@@ -121,7 +123,7 @@ Aggregated success rates, semantic accuracy, conditional success, planar error, 
 
 ## Notes on Evaluation
 - Semantic selection (`semantic_hit`) and grasp feasibility (`grasp_success`) are reported separately. A semantic hit indicates that the selected object was the instructed target; it does not, by itself, indicate a successful physical grasp.
-- Systematic benchmark trials (`N = 180`) evaluate geometric grasp feasibility analytically from estimated poses and gripper tolerances, whereas full kinematic lift trajectories in Gazebo are executed in `robot_executor_node.py` and `demo_video_v3.py`.
+- Systematic benchmark trials (`N = 240`) evaluate geometric grasp feasibility analytically from estimated poses and gripper tolerances, whereas full kinematic lift trajectories in Gazebo are executed in `robot_executor_node.py` and `demo_video_v3.py`.
 - The benchmark varies object diameter and geometry, target position, same-color distractors, Gaussian image noise (`sigma = 8.0`), and brightness (`+10.0`). The 10.0 cm cylinder intentionally exceeds the 9.5 cm maximum gripper aperture.
 
 ## Licenses
