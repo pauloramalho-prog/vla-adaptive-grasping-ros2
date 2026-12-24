@@ -1,0 +1,44 @@
+{
+  "n_paired_scenes": 30,
+  "cached_prediction_aperture_replay": {
+    "clip_adaptive_feasible_count": 10,
+    "clip_adaptive_feasible_pct": 33.3,
+    "clip_fixed_max_cached_feasible_count": 10,
+    "clip_fixed_max_cached_feasible_pct": 33.3,
+    "discrepant_scenes_count": 0,
+    "discrepant_scenes": [],
+    "mean_excess_jaw_travel_adapt_cm": 2.6,
+    "mean_excess_jaw_travel_fixed_max_cm": 2.6,
+    "jaw_travel_reduction_pct": 0.0
+  },
+  "paired_discordance_target_side_hit_clip_vs_contour": {
+    "both_hit": 13,
+    "clip_only_hit_b": 12,
+    "contour_only_hit_c": 1,
+    "both_miss": 4,
+    "exact_mcnemar_p_value": 0.00342,
+    "paired_diff_pct_points": 36.7,
+    "contour_circularity_cylinder_mean": 0.504,
+    "contour_circularity_box_mean": 0.577
+  },
+  "clip_bt_overlapping_failure_breakdown": {
+    "total_failed_trials": 20,
+    "wrong_target_side": 5,
+    "oversized_diameter_gt_9_5cm": 3,
+    "insufficient_commanded_aperture": 3,
+    "longitudinal_error_ex_gt_2_2cm": 13,
+    "lateral_error_ey_gt_clearance": 16
+  },
+  "watchdog_fault_injection_summary": {
+    "total_logged_runs": 28,
+    "fallback_triggered_runs": 16
+  },
+  "gazebo_dynamic_lift_validation": {
+    "n_trials": 30,
+    "true_positives": 10,
+    "true_negatives": 20,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "agreement_pct": 100.0
+  }
+}
