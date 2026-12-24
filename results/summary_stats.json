@@ -1,74 +1,116 @@
 {
   "fixed_min": {
-    "success_n": "6/30",
-    "success_pct": 20.0,
-    "wilson_95_ci": [
+    "n": 30,
+    "geometric_grasp_feasibility_success": 6,
+    "geometric_grasp_feasibility_rate_pct": 20.0,
+    "wilson_95_ci_pct": [
       9.5,
       37.3
     ],
-    "semantic_acc_pct": 50.0,
-    "err_planar_cm": "21.65 +/- 17.59",
-    "latency_ms": 68.4,
-    "cpu_pct": 10.8
+    "semantic_hit_count": 15,
+    "semantic_hit_rate_pct": 50.0,
+    "conditional_feasibility_given_semhit_pct": 40.0,
+    "planar_error_given_semhit_mean_cm": 8.65,
+    "planar_error_given_semhit_std_cm": 10.3,
+    "mean_latency_all_ms": 68.4,
+    "steady_state_latency_mean_ms": 1.8,
+    "steady_state_latency_median_ms": 1.6,
+    "mean_cpu_all_pct": 10.8,
+    "steady_state_cpu_mean_pct": 11.2
   },
   "fixed_max": {
-    "success_n": "8/30",
-    "success_pct": 26.7,
-    "wilson_95_ci": [
+    "n": 30,
+    "geometric_grasp_feasibility_success": 8,
+    "geometric_grasp_feasibility_rate_pct": 26.7,
+    "wilson_95_ci_pct": [
       14.2,
       44.4
     ],
-    "semantic_acc_pct": 50.0,
-    "err_planar_cm": "22.36 +/- 16.70",
-    "latency_ms": 68.3,
-    "cpu_pct": 10.0
+    "semantic_hit_count": 15,
+    "semantic_hit_rate_pct": 50.0,
+    "conditional_feasibility_given_semhit_pct": 53.3,
+    "planar_error_given_semhit_mean_cm": 11.28,
+    "planar_error_given_semhit_std_cm": 13.24,
+    "mean_latency_all_ms": 68.3,
+    "steady_state_latency_mean_ms": 1.7,
+    "steady_state_latency_median_ms": 1.4,
+    "mean_cpu_all_pct": 10.0,
+    "steady_state_cpu_mean_pct": 10.3
   },
   "lookup_table": {
-    "success_n": "8/30",
-    "success_pct": 26.7,
-    "wilson_95_ci": [
+    "n": 30,
+    "geometric_grasp_feasibility_success": 8,
+    "geometric_grasp_feasibility_rate_pct": 26.7,
+    "wilson_95_ci_pct": [
       14.2,
       44.4
     ],
-    "semantic_acc_pct": 66.7,
-    "err_planar_cm": "19.71 +/- 16.78",
-    "latency_ms": 68.3,
-    "cpu_pct": 10.7
+    "semantic_hit_count": 20,
+    "semantic_hit_rate_pct": 66.7,
+    "conditional_feasibility_given_semhit_pct": 40.0,
+    "planar_error_given_semhit_mean_cm": 11.23,
+    "planar_error_given_semhit_std_cm": 13.05,
+    "mean_latency_all_ms": 68.3,
+    "steady_state_latency_mean_ms": 1.6,
+    "steady_state_latency_median_ms": 1.6,
+    "mean_cpu_all_pct": 10.7,
+    "steady_state_cpu_mean_pct": 11.1
   },
   "color_ablation": {
-    "success_n": "5/30",
-    "success_pct": 16.7,
-    "wilson_95_ci": [
+    "n": 30,
+    "geometric_grasp_feasibility_success": 5,
+    "geometric_grasp_feasibility_rate_pct": 16.7,
+    "wilson_95_ci_pct": [
       7.3,
       33.6
     ],
-    "semantic_acc_pct": 50.0,
-    "err_planar_cm": "27.14 +/- 17.17",
-    "latency_ms": 134.9,
-    "cpu_pct": 10.4
+    "semantic_hit_count": 15,
+    "semantic_hit_rate_pct": 50.0,
+    "conditional_feasibility_given_semhit_pct": 33.3,
+    "planar_error_given_semhit_mean_cm": 15.77,
+    "planar_error_given_semhit_std_cm": 12.8,
+    "mean_latency_all_ms": 134.9,
+    "steady_state_latency_mean_ms": 1.7,
+    "steady_state_latency_median_ms": 1.6,
+    "mean_cpu_all_pct": 10.4,
+    "steady_state_cpu_mean_pct": 11.2
   },
   "clip_bt": {
-    "success_n": "7/30",
-    "success_pct": 23.3,
-    "wilson_95_ci": [
+    "n": 30,
+    "geometric_grasp_feasibility_success": 7,
+    "geometric_grasp_feasibility_rate_pct": 23.3,
+    "wilson_95_ci_pct": [
       11.8,
       40.9
     ],
-    "semantic_acc_pct": 83.3,
-    "err_planar_cm": "9.11 +/- 10.75",
-    "latency_ms": 930.5,
-    "cpu_pct": 608.7
+    "semantic_hit_count": 25,
+    "semantic_hit_rate_pct": 83.3,
+    "conditional_feasibility_given_semhit_pct": 28.0,
+    "planar_error_given_semhit_mean_cm": 5.94,
+    "planar_error_given_semhit_std_cm": 6.15,
+    "mean_latency_all_ms": 930.5,
+    "steady_state_latency_mean_ms": 893.6,
+    "steady_state_latency_median_ms": 869.8,
+    "mean_cpu_all_pct": 608.7,
+    "steady_state_cpu_mean_pct": 629.6
   },
   "oracle": {
-    "success_n": "27/30",
-    "success_pct": 90.0,
-    "wilson_95_ci": [
+    "n": 30,
+    "geometric_grasp_feasibility_success": 27,
+    "geometric_grasp_feasibility_rate_pct": 90.0,
+    "wilson_95_ci_pct": [
       74.4,
       96.5
     ],
-    "semantic_acc_pct": 100.0,
-    "err_planar_cm": "0.00 +/- 0.00",
-    "latency_ms": 0.1,
-    "cpu_pct": 0.5
+    "semantic_hit_count": 30,
+    "semantic_hit_rate_pct": 100.0,
+    "conditional_feasibility_given_semhit_pct": 90.0,
+    "planar_error_given_semhit_mean_cm": 0.0,
+    "planar_error_given_semhit_std_cm": 0.0,
+    "mean_latency_all_ms": 0.1,
+    "steady_state_latency_mean_ms": 0.1,
+    "steady_state_latency_median_ms": 0.1,
+    "mean_cpu_all_pct": 0.5,
+    "steady_state_cpu_mean_pct": 0.5
   }
 }

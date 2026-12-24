@@ -59,7 +59,7 @@ class SmoothDemoNode(Node):
 def main():
     rclpy.init()
     node = SmoothDemoNode()
-    clip_proc = subprocess.Popen(["python3", "/home/paulo/vla-adaptive-grasping-ros2/src/scripts/vla_cup_node.py", "--ros-args", "-p", "mode:=clip_bt"])
+    clip_proc = subprocess.Popen(["python3", "./src/scripts/vla_cup_node.py", "--ros-args", "-p", "mode:=clip_bt"])
     print(">>> Aguardando CLIP (6s)...")
     time.sleep(10.0)
     home_x, home_y, home_z = 0.28, 0.0, 1.08

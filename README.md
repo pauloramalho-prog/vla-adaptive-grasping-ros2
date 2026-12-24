@@ -107,7 +107,7 @@ One row per benchmark trial, with 180 rows in total. Main fields:
 - `gripper_width_cm`: commanded gripper aperture (`3.5` to `9.5` cm)
 - `lateral_clearance_cm`: geometric clearance between fingers and object
 - `semantic_hit`: whether the predicted position was closer to the target than to the distractor (`1` or `0`)
-- `grasp_success`: whether all geometric grasp-feasibility criteria were satisfied (`1` or `0`)
+- `grasp_success`: whether all geometric grasp-feasibility criteria were satisfied (steady-state CLIP latency: 893.6 ms mean / 887.0 ms median; 629.7% CPU) (`1` or `0`)
 - `failure_reason`: recorded outcome (`ok`, `wrong_object_distractor`, `lateral_pose_error_exceeded_tolerance`, `aperture_too_small_or_exceeds_gmax`)
 - `latency_ms`: perception cycle latency (ms)
 - `cpu_pct`: measured process CPU utilization (%)
@@ -121,7 +121,7 @@ Aggregated success rates, semantic accuracy, conditional success, planar error, 
 
 ## Notes on Evaluation
 - Semantic selection (`semantic_hit`) and grasp feasibility (`grasp_success`) are reported separately. A semantic hit indicates that the selected object was the instructed target; it does not, by itself, indicate a successful physical grasp.
-- Large-scale benchmark trials (`N = 180`) evaluate physical grasp feasibility analytically from estimated poses and gripper tolerances, whereas full kinematic lift trajectories in Gazebo are executed in `robot_executor_node.py` and `demo_video_v3.py`.
+- Systematic benchmark trials (`N = 180`) evaluate geometric grasp feasibility analytically from estimated poses and gripper tolerances, whereas full kinematic lift trajectories in Gazebo are executed in `robot_executor_node.py` and `demo_video_v3.py`.
 - The benchmark varies object diameter and geometry, target position, same-color distractors, Gaussian image noise (`sigma = 8.0`), and brightness (`+10.0`). The 10.0 cm cylinder intentionally exceeds the 9.5 cm maximum gripper aperture.
 
 ## Licenses

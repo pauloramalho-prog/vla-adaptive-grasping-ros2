@@ -74,7 +74,7 @@ def main():
     rclpy.init()
     runner = BenchmarkRunner()
     rng = random.Random(42)
-    out_dir = Path('/home/paulo/vla-adaptive-grasping-ros2/results')
+    out_dir = Path('./results')
     out_dir.mkdir(parents=True, exist_ok=True)
     csv_path = out_dir / 'benchmark_full_trials.csv'
     fields = ['trial_id','method','condition','object_id','shape','diameter_cm','target_x_m','target_y_m','pred_x_m','pred_y_m','err_x_cm','err_y_cm','err_planar_cm','gripper_width_cm','lateral_clearance_cm','semantic_hit','grasp_success','failure_reason','latency_ms','cpu_pct','clip_conf']
@@ -83,7 +83,7 @@ def main():
     for method in METHODS:
         proc = None
         if method != "oracle":
-            proc = subprocess.Popen(["python3", "/home/paulo/vla-adaptive-grasping-ros2/src/scripts/vla_cup_node.py", "--ros-args", "-p", f"mode:={method}", "-p", "noise_std:=8.0", "-p", "brightness_delta:=10.0"])
+            proc = subprocess.Popen(["python3", "./src/scripts/vla_cup_node.py", "--ros-args", "-p", f"mode:={method}", "-p", "noise_std:=8.0", "-p", "brightness_delta:=10.0"])
             time.sleep(4.0 if method == "clip_bt" else 1.5)
 
         for t in range(TRIALS_PER_METHOD):
